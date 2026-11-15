@@ -69,3 +69,16 @@ def test_linear(D, bvals, offset):
     real_mask = np.isfinite(gd_log_exponential)
     
     npt.assert_allclose(gd_log_exponential[real_mask], gd_signal[real_mask])
+
+
+test_training_data = [
+    pytest.param((5, 100), id='range'),
+    pytest.param(20, id='single'),
+    pytest.param(0, id='zero'),
+]
+@pytest.mark.parametrize("snr", test_training_data)
+def test_simulate_training_data(snr):
+    gd = GenerateData()
+    bvals = np.linspace(0, 1000, 11)
+    data, D, f, Dp = gd.simulate_training_data(bvals, SNR=snr, n=100)
+    assert data.shape == (100, len(bvals))
